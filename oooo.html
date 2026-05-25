@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STUDENT PRO SYSTEM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.5;
+    animation:move 15s infinite alternate;
+}
+
+.c1{
+    width:400px;
+    height:400px;
+    background:#00c3ff;
+    top:10%;
+    left:-100px;
+}
+
+.c2{
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    right:-100px;
+    top:40%;
+}
+
+.c3{
+    width:300px;
+    height:300px;
+    background:#00ffae;
+    left:40%;
+    bottom:-100px;
+}
+
+@keyframes move{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(50px);
+    }
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:999;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:800;
+    background:linear-gradient(90deg,#00d4ff,#7c3aed,#00ffae);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#00c6ff;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:120px 8%;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.hero-text h1{
+    font-size:80px;
+    line-height:1.1;
+    margin-bottom:30px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#00d4ff,#7c3aed,#00ffae);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    font-size:20px;
+    line-height:1.9;
+    color:#cbd5e1;
+    margin-bottom:40px;
+}
+
+/* ===== BUTTONS ===== */
+
+.buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:18px 35px;
+    border:none;
+    border-radius:18px;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:700;
+}
+
+.btn-primary{
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;
+    box-shadow:0 15px 35px rgba(0,114,255,0.5);
+}
+
+.btn-primary:hover{
+    transform:translateY(-7px) scale(1.05);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+.btn-secondary:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+/* ===== GLASS ===== */
+
+.glass{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* ===== SECTION ===== */
+
+section{
+    padding:120px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:60px;
+    margin-bottom:70px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    padding:40px;
+    border-radius:30px;
+    transition:0.5s;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.card h2{
+    margin:20px 0;
+}
+
+.card p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.icon{
+    font-size:55px;
+}
+
+/* ===== TABLE ===== */
+
+.table-box{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:40px;
+}
+
+table th{
+    background:#0072ff;
+    padding:20px;
+}
+
+table td{
+    padding:18px;
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+    position:relative;
+    margin-top:60px;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    width:4px;
+    height:100%;
+    background:#00c6ff;
+}
+
+.timeline-item{
+    width:50%;
+    padding:30px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-content{
+    background:rgba(255,255,255,0.06);
+    padding:30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== CODE ===== */
+
+.code{
+    background:#020617;
+    padding:40px;
+    border-radius:30px;
+    overflow:auto;
+    margin-top:40px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+pre{
+    color:#00ffae;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* ===== CONTACT ===== */
+
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:18px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:16px;
+}
+
+textarea{
+    height:150px;
+    resize:none;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    padding:50px;
+    text-align:center;
+    background:#020617;
+    margin-top:100px;
+}
+
+footer h2{
+    margin-bottom:15px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:1000px){
+
+    .hero-content,
+    .contact{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:55px;
+    }
+
+    .timeline::before{
+        left:0;
+    }
+
+    .timeline-item{
+        width:100%;
+        left:0 !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">
+🎓 STUDENT PRO
+</div>
+
+<ul>
+<li><a href="#home">Басты бет</a></li>
+<li><a href="#about">Жоба</a></li>
+<li><a href="#features">Функциялар</a></li>
+<li><a href="#table">Кесте</a></li>
+<li><a href="#technology">Технология</a></li>
+<li><a href="#timeline">Даму</a></li>
+<li><a href="#code">Код</a></li>
+<li><a href="#contact">Байланыс</a></li>
+</ul>
+
+</nav>
+
+<!-- ================= PAGE 1 ================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-text">
+
+<h1>
+<span class="gradient">
+STUDENT PRO SYSTEM
+</span>
+</h1>
+
+<p>
+
+Student Pro System —
+Java Swing технологиясы арқылы жасалған
+заманауи студенттер үлгерімін басқару жүйесі.
+Бұл жоба оқу орындарындағы студенттердің
+мәліметтерін сақтау,
+бағаларын енгізу,
+GPA есептеу,
+орташа балл анықтау,
+үздік студентті табу,
+файлға сақтау және қайта оқу сияқты
+маңызды функцияларды автоматтандыру үшін жасалды.
+
+Жүйенің негізгі мақсаты —
+оқу процесін жеңілдету және
+студенттердің академиялық үлгерімін
+жылдам әрі тиімді бақылау.
+
+Жоба барысында Java бағдарламалау тілі,
+Object-Oriented Programming,
+ArrayList құрылымы,
+File Handling,
+Serialization,
+Java Swing GUI,
+JTable,
+JButton,
+JTextField,
+JOptionPane сияқты көптеген технологиялар қолданылды.
+
+</p>
+
+<div class="buttons">
+
+<button class="btn btn-primary"
+onclick="showProject()">
+🚀 Жобаны бастау
+</button>
+
+<button class="btn btn-secondary"
+onclick="showCode()">
+💻 Кодтарды көру
+</button>
+
+<button class="btn btn-secondary"
+onclick="showStats()">
+📊 Статистика
+</button>
+
+</div>
+
+</div>
+
+<div class="glass">
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop"
+style="width:100%;border-radius:20px;">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+
+<section id="about">
+
+<h1 class="title">
+🎯 ЖОБА ТУРАЛЫ
+</h1>
+
+<div class="glass">
+
+<p style="font-size:20px;line-height:2;color:#d1d5db;">
+
+Student Pro System —
+студенттердің үлгерімін автоматтандыруға арналған
+ақпараттық жүйе.
+
+Бұл жүйе Java Swing технологиясы арқылы жасалған
+және студенттер туралы мәліметтерді
+оңай басқаруға мүмкіндік береді.
+
+Жүйеде әр студенттің аты,
+тобы,
+бағалары,
+орташа баллы,
+GPA көрсеткіштері сақталады.
+
+Бағдарлама қолданушыға
+жаңа студент қосуға,
+мәліметтерді өзгертуге,
+артық студенттерді өшіруге,
+үздік студентті анықтауға,
+статистика жасауға және
+файлға сақтау мүмкіндігін береді.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+
+<section id="features">
+
+<h1 class="title">
+✨ ЖҮЙЕ ФУНКЦИЯЛАРЫ
+</h1>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">➕</div>
+<h2>Студент қосу</h2>
+<p>
+Жүйеде жаңа студенттерді енгізу функциясы бар.
+Қолданушы студенттің аты-жөнін,
+тобын және бағаларын енгізе алады.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h2>GPA есептеу</h2>
+<p>
+Бағдарлама GPA есептеу жүйесін қолданады.
+Әр баға арнайы шкала бойынша бағаланады.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🏆</div>
+<h2>Үздік студент</h2>
+<p>
+Бағдарлама барлық студенттердің
+орташа балдарын салыстырады.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📈</div>
+<h2>Статистика</h2>
+<p>
+Жүйе студенттердің жалпы статистикасын шығарады.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">💾</div>
+<h2>Файлға сақтау</h2>
+<p>
+Барлық мәліметтер арнайы файлға сақталады.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📂</div>
+<h2>Файлдан оқу</h2>
+<p>
+Сақталған мәліметтерді қайта жүктеу функциясы бар.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+
+<section id="table">
+
+<h1 class="title">
+📋 СТУДЕНТТЕР КЕСТЕСІ
+</h1>
+
+<div class="glass table-box">
+
+<table>
+
+<!-- ===== JAVA PROGRAM IMAGE ===== -->
+
+<div style="margin-bottom:40px;">
+
+<img src="c:\Users\Данабек\Desktop\Снимок экрана 2026-05-26 000031.png"
+style="
+width:100%;
+border-radius:25px;
+border:3px solid rgba(255,255,255,0.1);
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+">
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+
+<section id="technology">
+
+<h1 class="title">
+💻 ҚОЛДАНЫЛҒАН ТЕХНОЛОГИЯЛАР
+</h1>
+
+<div class="glass">
+
+<p style="font-size:20px;line-height:2;color:#d1d5db;">
+
+Бұл жоба көптеген Java технологияларын қолдану арқылы жасалды.
+
+Негізгі бағдарламалау тілі —
+Java.
+
+Интерфейс жасау үшін
+Java Swing кітапханасы қолданылды.
+
+ArrayList құрылымы
+студенттерді динамикалық түрде сақтау үшін пайдаланылды.
+
+Serialization технологиясы
+мәліметтерді файлға сақтау үшін қолданылды.
+
+JTable компоненті студент мәліметтерін
+кесте түрінде көрсету үшін пайдаланылды.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 6 ================= -->
+
+<section id="timeline">
+
+<h1 class="title">
+🚀 ЖОБА ДАМУЫ
+</h1>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h2>1-КЕЗЕҢ</h2>
+<p>
+Жобаның мақсаты анықталды.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h2>2-КЕЗЕҢ</h2>
+<p>
+Student класы жасалды.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h2>3-КЕЗЕҢ</h2>
+<p>
+Java Swing интерфейсі жасалды.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h2>4-КЕЗЕҢ</h2>
+<p>
+Файлға сақтау жүйесі қосылды.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 7 ================= -->
+
+<section id="code">
+
+<h1 class="title">
+💻 ҚОЛДАНЫЛҒАН КОД
+</h1>
+
+<div class="code">
+
+<pre>
+
+{import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.io.*;
+import java.util.*;
+import javax.swing.border.*;
+
+// ===== СТУДЕНТ КЛАСЫ =====
+
+class Student implements Serializable {
+
+    String name;
+    String group;
+    ArrayList<Integer> grades;
+
+    public Student(String name, String group) {
+
+        this.name = name;
+        this.group = group;
+
+        grades = new ArrayList<>();
+    }
+
+    // ===== БАҒА ҚОСУ =====
+
+    public void addGrade(int grade) {
+
+        grades.add(grade);
+    }
+
+    // ===== ОРТАША БАЛЛ =====
+
+    public double getAverage() {
+
+        if (grades.size() == 0)
+            return 0;
+
+        int sum = 0;
+
+        for (int g : grades) {
+
+            sum += g;
+        }
+
+        return (double) sum / grades.size();
+    }
+
+    // ===== GPA =====
+
+    public double getGPA() {
+
+        if (grades.size() == 0)
+            return 0;
+
+        double totalPoints = 0;
+
+        for (int grade : grades) {
+
+            if (grade >= 95)
+                totalPoints += 4.0;
+
+            else if (grade >= 90)
+                totalPoints += 3.7;
+
+            else if (grade >= 85)
+                totalPoints += 3.3;
+
+            else if (grade >= 80)
+                totalPoints += 3.0;
+
+            else if (grade >= 75)
+                totalPoints += 2.7;
+
+            else if (grade >= 70)
+                totalPoints += 2.3;
+
+            else if (grade >= 65)
+                totalPoints += 2.0;
+
+            else if (grade >= 60)
+                totalPoints += 1.7;
+
+            else if (grade >= 55)
+                totalPoints += 1.0;
+
+            else
+                totalPoints += 0.0;
+        }
+
+        return Math.round(
+                (totalPoints / grades.size()) * 100.0
+        ) / 100.0;
+    }
+
+    @Override
+    public String toString() {
+
+        return "Аты: " + name +
+                "\nТобы: " + group +
+                "\nБағалар: " + grades +
+                "\nОрташа балл: " +
+                String.format("%.2f", getAverage()) +
+                "\nGPA: " + getGPA();
+    }
+}
+
+// ===== НЕГІЗГІ КЛАСС =====
+
+public class main007 extends JFrame {
+
+    static ArrayList<Student> students =
+            new ArrayList<>();
+
+    JTextField nameField;
+    JTextField groupField;
+    JTextField gradeField;
+
+    DefaultTableModel model;
+    JTable table;
+
+    public main007() {
+
+        setTitle("🎓 STUDENT PRO SYSTEM");
+
+        setSize(1200, 700);
+
+        setLocationRelativeTo(null);
+
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        // ===== MAIN PANEL =====
+
+        JPanel mainPanel =
+                new JPanel(new BorderLayout());
+
+        mainPanel.setBackground(
+                new Color(20, 20, 40));
+
+        // ===== HEADER =====
+
+        JLabel title = new JLabel(
+                "🎓 СТУДЕНТТЕР ҮЛГЕРІМ ЖҮЙЕСІ",
+                SwingConstants.CENTER);
+
+        title.setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        32));
+
+        title.setForeground(Color.WHITE);
+
+        title.setBorder(
+                BorderFactory.createEmptyBorder(
+                        20, 10, 20, 10));
+
+        title.setOpaque(true);
+
+        title.setBackground(
+                new Color(45, 52, 90));
+
+        mainPanel.add(title,
+                BorderLayout.NORTH);
+
+        // ===== LEFT PANEL =====
+
+        JPanel leftPanel = new JPanel();
+
+        leftPanel.setLayout(
+                new GridLayout(13, 1,
+                        10, 10));
+
+        leftPanel.setBackground(
+                new Color(35, 35, 60));
+
+        leftPanel.setBorder(
+                new EmptyBorder(
+                        20, 20, 20, 20));
+
+        JLabel info = new JLabel(
+                "📚 Студент енгізу");
+
+        info.setForeground(Color.WHITE);
+
+        info.setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        22));
+
+        leftPanel.add(info);
+
+        // ===== FIELD =====
+
+        nameField = new JTextField();
+
+        groupField = new JTextField();
+
+        gradeField = new JTextField();
+
+        styleField(nameField);
+        styleField(groupField);
+        styleField(gradeField);
+
+        leftPanel.add(
+                createLabel("👤 Студент аты"));
+
+        leftPanel.add(nameField);
+
+        leftPanel.add(
+                createLabel("🏫 Тобы"));
+
+        leftPanel.add(groupField);
+
+        leftPanel.add(
+                createLabel("📝 Бағалар"));
+
+        leftPanel.add(gradeField);
+
+        // ===== BUTTONS =====
+
+        JButton addBtn =
+                createButton(
+                        "➕ Студент қосу");
+
+        JButton bestBtn =
+                createButton(
+                        "🏆 Үздік студент");
+
+        JButton sortBtn =
+                createButton(
+                        "📊 Сұрыптау");
+
+        JButton statBtn =
+                createButton(
+                        "📈 Статистика");
+
+        JButton saveBtn =
+                createButton(
+                        "💾 Сақтау");
+
+        JButton loadBtn =
+                createButton(
+                        "📂 Оқу");
+
+        JButton reportBtn =
+                createButton(
+                        "📋 Есеп беру");
+
+        JButton deleteBtn =
+                createButton(
+                        "❌ Студент өшіру");
+
+        leftPanel.add(addBtn);
+        leftPanel.add(bestBtn);
+        leftPanel.add(sortBtn);
+        leftPanel.add(statBtn);
+        leftPanel.add(saveBtn);
+        leftPanel.add(loadBtn);
+        leftPanel.add(reportBtn);
+        leftPanel.add(deleteBtn);
+
+        mainPanel.add(leftPanel,
+                BorderLayout.WEST);
+
+        // ===== TABLE =====
+
+        model = new DefaultTableModel();
+
+        model.setColumnIdentifiers(
+                new String[]{
+
+                        "Аты",
+                        "Тобы",
+                        "Бағалар",
+                        "Орташа балл",
+                        "GPA"
+                });
+
+        table = new JTable(model);
+
+        table.setRowHeight(35);
+
+        table.setFont(
+                new Font("Arial",
+                        Font.PLAIN,
+                        16));
+
+        table.getTableHeader().setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        18));
+
+        table.getTableHeader().setBackground(
+                new Color(70, 130, 180));
+
+        table.getTableHeader().setForeground(
+                Color.WHITE);
+
+        table.setBackground(
+                new Color(240, 248, 255));
+
+        table.setSelectionBackground(
+                new Color(135, 206, 250));
+
+        JScrollPane scrollPane =
+                new JScrollPane(table);
+
+        scrollPane.setBorder(
+                BorderFactory.createTitledBorder(
+                        BorderFactory.createLineBorder(
+                                new Color(70, 130, 180),
+                                3),
+
+                        "📖 Студенттер тізімі",
+
+                        TitledBorder.CENTER,
+                        TitledBorder.TOP,
+
+                        new Font("Arial",
+                                Font.BOLD,
+                                20),
+
+                        new Color(70, 130, 180)
+                ));
+
+        mainPanel.add(scrollPane,
+                BorderLayout.CENTER);
+
+        // ===== FOOTER =====
+
+        JLabel footer = new JLabel(
+                "Ләзат апай сіз өте керемет апайсыз <3",
+                SwingConstants.CENTER);
+
+        footer.setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        18));
+
+        footer.setForeground(Color.WHITE);
+
+        footer.setOpaque(true);
+
+        footer.setBackground(
+                new Color(45, 52, 90));
+
+        footer.setBorder(
+                BorderFactory.createEmptyBorder(
+                        10, 10, 10, 10));
+
+        mainPanel.add(footer,
+                BorderLayout.SOUTH);
+
+        add(mainPanel);
+
+        // ===== ACTION =====
+
+        addBtn.addActionListener(
+                e -> addStudent());
+
+        bestBtn.addActionListener(
+                e -> bestStudent());
+
+        sortBtn.addActionListener(
+                e -> sortStudents());
+
+        statBtn.addActionListener(
+                e -> statistics());
+
+        saveBtn.addActionListener(
+                e -> saveToFile());
+
+        loadBtn.addActionListener(
+                e -> loadFromFile());
+
+        reportBtn.addActionListener(
+                e -> report());
+
+        deleteBtn.addActionListener(
+                e -> deleteStudent());
+
+        setVisible(true);
+    }
+
+    // ===== LABEL =====
+
+    JLabel createLabel(String text) {
+
+        JLabel label =
+                new JLabel(text);
+
+        label.setForeground(Color.WHITE);
+
+        label.setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        16));
+
+        return label;
+    }
+
+    // ===== FIELD STYLE =====
+
+    void styleField(JTextField field) {
+
+        field.setFont(
+                new Font("Arial",
+                        Font.PLAIN,
+                        16));
+
+        field.setBackground(
+                new Color(240, 248, 255));
+
+        field.setBorder(
+                BorderFactory.createLineBorder(
+                        new Color(70, 130, 180),
+                        2));
+    }
+
+    // ===== BUTTON STYLE =====
+
+    JButton createButton(String text) {
+
+        JButton btn =
+                new JButton(text);
+
+        btn.setFocusPainted(false);
+
+        btn.setFont(
+                new Font("Arial",
+                        Font.BOLD,
+                        15));
+
+        btn.setBackground(
+                new Color(70, 130, 180));
+
+        btn.setForeground(Color.WHITE);
+
+        btn.setCursor(
+                new Cursor(Cursor.HAND_CURSOR));
+
+        btn.setBorder(
+                new LineBorder(Color.WHITE, 2));
+
+        return btn;
+    }
+
+    // ===== СТУДЕНТ ҚОСУ =====
+
+    void addStudent() {
+
+        try {
+
+            String name =
+                    nameField.getText();
+
+            String group =
+                    groupField.getText();
+
+            String gradesText =
+                    gradeField.getText();
+
+            Student st =
+                    new Student(name, group);
+
+            String[] gradesArray =
+                    gradesText.split(",");
+
+            for (String g : gradesArray) {
+
+                st.addGrade(
+                        Integer.parseInt(
+                                g.trim()));
+            }
+
+            students.add(st);
+
+            model.addRow(new Object[]{
+
+                    st.name,
+                    st.group,
+                    st.grades,
+
+                    String.format("%.2f",
+                            st.getAverage()),
+
+                    st.getGPA()
+            });
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "✅ Студент сәтті қосылды!");
+
+            nameField.setText("");
+            groupField.setText("");
+            gradeField.setText("");
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Қате енгізу!");
+        }
+    }
+
+    // ===== SHOW =====
+
+    void showStudents() {
+
+        model.setRowCount(0);
+
+        for (Student s : students) {
+
+            model.addRow(new Object[]{
+
+                    s.name,
+                    s.group,
+                    s.grades,
+
+                    String.format("%.2f",
+                            s.getAverage()),
+
+                    s.getGPA()
+            });
+        }
+    }
+
+    // ===== ҮЗДІК СТУДЕНТ =====
+
+    void bestStudent() {
+
+        if (students.size() == 0) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Студент жоқ!");
+
+            return;
+        }
+
+        Student best =
+                students.get(0);
+
+        for (Student s : students) {
+
+            if (s.getAverage() >
+                    best.getAverage()) {
+
+                best = s;
+            }
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+
+                "🏆 ЕҢ ҮЗДІК СТУДЕНТ\n\n"
+                        + best.toString());
+    }
+
+    // ===== СҰРЫПТАУ =====
+
+    void sortStudents() {
+
+        students.sort((a, b) ->
+                Double.compare(
+                        b.getAverage(),
+                        a.getAverage()));
+
+        showStudents();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "📊 Сұрыпталды!");
+    }
+
+    // ===== СТАТИСТИКА =====
+
+    void statistics() {
+
+        if (students.size() == 0) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Мәлімет жоқ!");
+
+            return;
+        }
+
+        double total = 0;
+        double max = 0;
+        double min = 100;
+
+        for (Student s : students) {
+
+            double avg =
+                    s.getAverage();
+
+            total += avg;
+
+            if (avg > max)
+                max = avg;
+
+            if (avg < min)
+                min = avg;
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+
+                "📈 СТАТИСТИКА\n\n"
+
+                        + "Орташа балл: "
+
+                        + String.format("%.2f",
+                        total / students.size())
+
+                        + "\nЕң жоғары балл: "
+                        + max
+
+                        + "\nЕң төмен балл: "
+                        + min);
+    }
+
+    // ===== САҚТАУ =====
+
+    void saveToFile() {
+
+        try {
+
+            ObjectOutputStream out =
+                    new ObjectOutputStream(
+                            new FileOutputStream(
+                                    "students.dat"));
+
+            out.writeObject(students);
+
+            out.close();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "💾 Файлға сақталды!");
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Қате: "
+                            + e.getMessage());
+        }
+    }
+
+    // ===== ОҚУ =====
+
+    void loadFromFile() {
+
+        try {
+
+            ObjectInputStream in =
+                    new ObjectInputStream(
+                            new FileInputStream(
+                                    "students.dat"));
+
+            students =
+                    (ArrayList<Student>)
+                            in.readObject();
+
+            in.close();
+
+            showStudents();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "📂 Файлдан оқылды!");
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Қате: "
+                            + e.getMessage());
+        }
+    }
+
+    // ===== ЕСЕП =====
+
+    void report() {
+
+        if (students.size() == 0) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Мәлімет жоқ!");
+
+            return;
+        }
+
+        StringBuilder report =
+                new StringBuilder();
+
+        report.append(
+                "===== ЕСЕП =====\n\n");
+
+        for (Student s : students) {
+
+            report.append(
+                            s.toString())
+                    .append("\n\n");
+        }
+
+        JTextArea area =
+                new JTextArea(
+                        report.toString());
+
+        area.setFont(
+                new Font("Monospaced",
+                        Font.PLAIN,
+                        16));
+
+        area.setEditable(false);
+
+        JScrollPane pane =
+                new JScrollPane(area);
+
+        pane.setPreferredSize(
+                new Dimension(500, 400));
+
+        JOptionPane.showMessageDialog(
+                this,
+                pane,
+                "📋 Есеп беру",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // ===== СТУДЕНТ ӨШІРУ =====
+
+    void deleteStudent() {
+
+        int selectedRow =
+                table.getSelectedRow();
+
+        if (selectedRow == -1) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "❌ Өшіретін студентті таңдаңыз!");
+
+            return;
+        }
+
+        int confirm =
+                JOptionPane.showConfirmDialog(
+                        this,
+                        "Осы студентті өшіргіңіз келе ме?",
+                        "Растау",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+        if (confirm ==
+                JOptionPane.YES_OPTION) {
+
+            students.remove(selectedRow);
+
+            model.removeRow(selectedRow);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "✅ Студент өшірілді!");
+        }
+    }
+
+    // ===== MAIN =====
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+
+            new main007();
+        });
+    }
+}
+}
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 8 ================= -->
+
+
+<!-- ===== ҚОРЫТЫНДЫ ===== -->
+
+<section id="final"
+style="
+padding:100px 10%;
+background:#0f172a;
+color:white;
+">
+
+<h1 style="
+font-size:55px;
+margin-bottom:40px;
+text-align:center;
+background:linear-gradient(90deg,#38bdf8,#22c55e);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+">
+📌 ҚОРЫТЫНДЫ
+</h1>
+
+<div style="
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:30px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+line-height:2;
+font-size:20px;
+">
+
+<p>
+Бұл жоба Java программалау тілі арқылы жасалған 
+заманауи студенттердің үлгерімін басқару жүйесі болып табылады. 
+Жүйе арқылы студенттер туралы ақпараттарды енгізуге, 
+бағаларын сақтауға, GPA есептеуге, орташа балл шығаруға, 
+үздік студентті анықтауға және мәліметтерді файлға сақтауға болады.
+</p>
+
+<br>
+
+<p>
+Жобаны жасау барысында Java Swing GUI, JTable, JButton, 
+JTextField, JOptionPane, ArrayList, File Handling, 
+Serialization сияқты көптеген технологиялар қолданылды. 
+Бұл технологиялар бағдарламаның интерфейсін әдемі әрі 
+ыңғайлы етіп жасауға мүмкіндік берді.
+</p>
+
+<br>
+
+<p>
+Бағдарламаның басты артықшылығы —
+пайдаланушыға ыңғайлы интерфейс пен мәліметтерді 
+автоматты түрде өңдеу мүмкіндігі. 
+Жүйе студенттердің оқу үлгерімін тез талдауға, 
+статистика жасауға және есеп беруді оңайлатуға көмектеседі.
+</p>
+
+<br>
+
+<p>
+Практикалық тұрғыдан бұл жоба оқу орындарында, 
+колледждерде және университеттерде қолдануға ыңғайлы. 
+Оқытушылар студенттердің нәтижелерін тез қарап, 
+олардың үлгерім деңгейін анықтай алады.
+</p>
+
+<br>
+
+<p>
+Жоба толықтай объектіге бағытталған программалау 
+қағидалары бойынша жасалды және болашақта 
+оны деректер қорымен, авторизация жүйесімен 
+және онлайн платформаға қосуға болады.
+</p>
+
+<hr style="
+margin:40px 0;
+border:1px solid rgba(255,255,255,0.1);
+">
+
+<h2 style="
+color:#38bdf8;
+margin-bottom:25px;
+">
+✅ ЖОБА НӘТИЖЕСІ
+</h2>
+
+<ul style="
+font-size:20px;
+line-height:2.2;
+">
+
+<li>✔ Студент қосу жүйесі жасалды</li>
+
+<li>✔ GPA автоматты түрде есептеледі</li>
+
+<li>✔ Орташа балл шығару функциясы бар</li>
+
+<li>✔ Үздік студент анықталады</li>
+
+<li>✔ Мәліметтер файлға сақталады</li>
+
+<li>✔ Студентті өшіру функциясы жұмыс істейді</li>
+
+<li>✔ Әдемі графикалық интерфейс құрылды</li>
+
+<li>✔ JTable арқылы мәліметтер кестесі жасалды</li>
+
+<li>✔ Java Swing технологиясы қолданылды</li>
+
+<li>✔ Жүйе толықтай тестіленді</li>
+
+</ul>
+
+<hr style="
+margin:40px 0;
+border:1px solid rgba(255,255,255,0.1);
+">
+
+<div style="
+font-size:22px;
+line-height:2;
+">
+
+<b>📅 Орындалған уақыты:</b>
+18.05.2026 – 22.05.2026
+
+<br><br>
+
+<b>👨‍🎓 Орындаған студент:</b>
+______________________
+
+<br><br>
+
+<b>👩‍🏫 Практика жетекшісі:</b>
+______________________
+
+</div>
+
+</div>
+
+</section>
+<script>
+
+function showProject(){
+
+    alert(
+    "🎓 STUDENT PRO SYSTEM\n\n" +
+
+    "Бұл жоба студенттердің үлгерімін " +
+    "басқаруға арналған ақпараттық жүйе."
+    );
+}
+
+function showCode(){
+
+    window.location.href = "#code";
+}
+
+function showStats(){
+
+    alert(
+    "📊 ЖҮЙЕ СТАТИСТИКАСЫ\n\n" +
+
+    "✔ GPA есептеу\n" +
+    "✔ Студент қосу\n" +
+    "✔ Студент өшіру\n" +
+    "✔ Файлға сақтау\n" +
+    "✔ JTable қолдану"
+    );
+}
+
+</script>
+<body>
+
+<footer>
+
+<h2>
+🎓 STUDENT PRO SYSTEM
+</h2>
+
+<p>
+2026 © Барлық құқық қорғалған
+</p>
+
+</footer>
+
+</body>
+</html>
